@@ -1,0 +1,10 @@
+{
+  "version": "0.5.7",
+  "verification": "Release assets match SHA-256 values approved from the private CI build",
+  "sourceCommit": "7b3c2fc3d55aaf08a8360c390cd075c5901b0071",
+  "sha256": {
+    "main.js": "6795c3d52016bec94d0115bce5baa394f482665f3c21fda0807b51ad19e7508b",
+    "manifest.json": "d1064cef25863974b32c7599967386738be444a0641bd61a96237dd44ac0565c",
+    "styles.css": "e0510e5b01f26087ae393222a6f71fd5f0e241ad1fee41a36160e98a9ca8248c"
+  }
+}

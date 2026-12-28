@@ -1,0 +1,44 @@
+name: Verify released plugin files
+on:
+  workflow_dispatch:
+  release:
+    types: [published]
+permissions: {}
+jobs:
+  verify:
+    if: github.ref == 'refs/heads/main' || github.event_name == 'release'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      id-token: write
+      attestations: write
+    steps:
+      - name: Compare all release assets with the approved build digests
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RELEASE_TAG: ${{ github.event.release.tag_name }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          base="repos/$GITHUB_REPOSITORY/contents"
+          gh api -H 'Accept: application/vnd.github.raw+json' "$base/release-checksums.json?ref=$GITHUB_SHA" > approved.json
+          version=$(jq -er '.version | select(test("^[0-9]+[.][0-9]+[.][0-9]+$"))' approved.json)
+          [[ -z "$RELEASE_TAG" || "$RELEASE_TAG" == "$version" ]]
+          gh release download "$version" -R "$GITHUB_REPOSITORY" -p main.js -p styles.css -p manifest.json
+          for file in main.js styles.css manifest.json; do
+            expected=$(jq -er --arg file "$file" '.sha256[$file] | select(test("^[a-f0-9]{64}$"))' approved.json)
+            printf '%s  %s\n' "$expected" "$file" | sha256sum --check -
+          done
+          jq -e --arg v "$version" --arg id "${GITHUB_REPOSITORY#*/}" '.version == $v and .id == $id' manifest.json
+      - name: Sign release verification (compiled separately in private CI)
+        uses: actions/attest@1e69f48acb82d1966a394da916b4c1698aa569d6 # v4.2.2
+        with:
+          subject-path: |
+            main.js
+            manifest.json
+            styles.css
+          predicate-type: https://github.com/rlishchuk/${{ github.event.repository.name }}/release-verification/v1
+          predicate-path: approved.json
+          create-storage-record: false
+
