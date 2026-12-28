@@ -10,7 +10,7 @@
     {
       "name": "manifest.json",
       "digest": {
-        "sha256": "d1064cef25863974b32c7599967386738be444a0641bd61a96237dd44ac0565c"
+        "sha256": "b245141e8e6ca08511445580744d5a94fa7b844a802952556f4684070bec4df1"
       }
     },
     {
@@ -25,21 +25,21 @@
     "buildDefinition": {
       "buildType": "https://github.com/rlishchuk/higuchi-writer-source#gitlab-ci-check-v1",
       "externalParameters": {
-        "version": "0.5.7",
-        "ref": "dev",
+        "version": "0.5.8",
+        "ref": "v0.5.8",
         "plugin": "higuchi-writer"
       },
       "resolvedDependencies": [
         {
           "uri": "urn:higuchi:gitlab:project:41",
           "digest": {
-            "gitCommit": "9189e95709d9b759d5061c98774b9b1a45b91051"
+            "gitCommit": "fd9c064dc458403dfa2636c01431d5f0e6e69cfd"
           }
         },
         {
           "uri": "file:package-lock.json",
           "digest": {
-            "sha256": "0c924eb5606b247bc8e0d538369858f2b487640a93c355e8ee3ca4e1deffa8ce"
+            "sha256": "8ba416e35993810175b1d3e69b1facbd43202783cc7c129a0c732b4f00d83e65"
           }
         }
       ]
@@ -52,9 +52,9 @@
         }
       },
       "metadata": {
-        "invocationId": "urn:higuchi:gitlab:job:32256",
-        "startedOn": "2026-12-28T23:21:33+07:00",
-        "finishedOn": "2026-12-28T16:22:18.868Z"
+        "invocationId": "urn:higuchi:gitlab:job:32543",
+        "startedOn": "2026-12-29T01:13:50+07:00",
+        "finishedOn": "2026-12-28T18:14:42.325Z"
       }
     }
   }
