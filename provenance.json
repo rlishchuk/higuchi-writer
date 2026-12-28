@@ -1,0 +1,61 @@
+{
+  "_type": "https://in-toto.io/Statement/v1",
+  "subject": [
+    {
+      "name": "main.js",
+      "digest": {
+        "sha256": "6795c3d52016bec94d0115bce5baa394f482665f3c21fda0807b51ad19e7508b"
+      }
+    },
+    {
+      "name": "manifest.json",
+      "digest": {
+        "sha256": "d1064cef25863974b32c7599967386738be444a0641bd61a96237dd44ac0565c"
+      }
+    },
+    {
+      "name": "styles.css",
+      "digest": {
+        "sha256": "e0510e5b01f26087ae393222a6f71fd5f0e241ad1fee41a36160e98a9ca8248c"
+      }
+    }
+  ],
+  "predicateType": "https://slsa.dev/provenance/v1",
+  "predicate": {
+    "buildDefinition": {
+      "buildType": "https://github.com/rlishchuk/higuchi-writer-source#gitlab-ci-check-v1",
+      "externalParameters": {
+        "version": "0.5.7",
+        "ref": "dev",
+        "plugin": "higuchi-writer"
+      },
+      "resolvedDependencies": [
+        {
+          "uri": "urn:higuchi:gitlab:project:41",
+          "digest": {
+            "gitCommit": "9189e95709d9b759d5061c98774b9b1a45b91051"
+          }
+        },
+        {
+          "uri": "file:package-lock.json",
+          "digest": {
+            "sha256": "0c924eb5606b247bc8e0d538369858f2b487640a93c355e8ee3ca4e1deffa8ce"
+          }
+        }
+      ]
+    },
+    "runDetails": {
+      "builder": {
+        "id": "urn:higuchi:gitlab:builder:41",
+        "version": {
+          "node": "v22.24.0"
+        }
+      },
+      "metadata": {
+        "invocationId": "urn:higuchi:gitlab:job:32256",
+        "startedOn": "2026-12-28T23:21:33+07:00",
+        "finishedOn": "2026-12-28T16:22:18.868Z"
+      }
+    }
+  }
+}
