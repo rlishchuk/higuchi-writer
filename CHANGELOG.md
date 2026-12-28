@@ -1,5 +1,9 @@
 # История изменений
 
+## 0.5.7
+
+- Choose Russian, English or Simplified Chinese in the Export menu for each book. Writer saves the manuscript language separately from the interface language and uses it in EPUB, DOCX and HTML. Existing books default to Russian.
+
 ## 0.5.6
 
 - Add Russian, English and Simplified Chinese interface options.

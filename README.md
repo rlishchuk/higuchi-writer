@@ -2,6 +2,8 @@
 
 Write fiction scene by scene in Obsidian. Plan chapters, keep reference notes on your characters and locations, save versions of your text, and export the finished manuscript.
 
+Choose Russian, English or Simplified Chinese in the Export menu for each book. Writer saves the manuscript language separately from the interface language and uses it in EPUB, DOCX and HTML. Existing books default to Russian.
+
 ## Install and open
 
 In Obsidian desktop 1.15.0 or later, open **Settings > Community plugins > Browse**. Find **Higuchi Writer**, then select **Install** and **Enable**. Click the book icon in the ribbon to open the manuscript panel.
